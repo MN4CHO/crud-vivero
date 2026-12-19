@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Raíz Viva · Vivero</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-logo">🌱</span>
+      <div>
+        <h1>Raíz Viva</h1>
+        <p>Vivero y cuidado de plantas</p>
+      </div>
+    </div>
+    <div class="topbar-actions">
+      <span id="hubStatus" class="hub-pill hub-off"><span class="dot"></span><span class="hub-text">Comprobando hub…</span></span>
+      <button class="btn btn-primary" id="btnNueva">+ Nueva planta</button>
+    </div>
+  </header>
+
+  <main class="layout">
+    <section class="catalog">
+      <div class="stats" id="stats"></div>
+
+      <div class="toolbar">
+        <form class="search" id="searchForm">
+          <span class="search-icon">🔍</span>
+          <input id="searchInput" type="search" placeholder="Buscar rosas, cactus, menta…" autocomplete="off">
+          <button class="btn btn-soft" type="submit">Buscar</button>
+        </form>
+        <div class="chips" id="chips"></div>
+      </div>
+
+      <div class="grid" id="grid"></div>
+    </section>
+
+    <aside class="eventlog">
+      <div class="eventlog-head">
+        <div>
+          <h2>Eventos enviados al hub</h2>
+          <p><code>POST /events</code> · source <code>crud-vivero</code></p>
+        </div>
+        <a class="link" href="http://localhost:3000/events/source/crud-vivero" target="_blank" rel="noopener">Ver en el hub ↗</a>
+      </div>
+      <ul id="eventList" class="event-list"></ul>
+    </aside>
+  </main>
+
+  <!-- Modal: crear / editar -->
+  <div class="modal" id="formModal" hidden>
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3 id="formTitle">Nueva planta</h3>
+        <button class="icon-btn" data-close>✕</button>
+      </div>
+      <form id="plantForm" novalidate>
+        <label class="field-label">Icono</label>
+        <div class="emoji-picker" id="emojiPicker"></div>
+
+        <div class="form-grid">
+          <label class="field full">Nombre
+            <input name="nombre" maxlength="60" required placeholder="Ej. Lavanda">
+          </label>
+          <label class="field">Categoría
+            <select name="categoria" required></select>
+          </label>
+          <label class="field">Precio ($)
+            <input name="precio" type="number" min="0" step="0.01" required>
+          </label>
+          <label class="field">Stock
+            <input name="stock" type="number" min="0" step="1" required>
+          </label>
+          <label class="field">Riego
+            <select name="riego" required></select>
+          </label>
+          <label class="field full">Luz
+            <div class="segmented" id="luzGroup"></div>
+          </label>
+          <label class="field full">Descripción
+            <textarea name="descripcion" maxlength="200" rows="2" placeholder="Breve descripción de la planta"></textarea>
+          </label>
+        </div>
+
+        <ul class="form-errors" id="formErrors"></ul>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-ghost" data-close>Cancelar</button>
+          <button type="submit" class="btn btn-primary" id="formSubmit">Guardar</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal: detalle -->
+  <div class="modal" id="detailModal" hidden>
+    <div class="modal-card modal-sm" id="detailBody"></div>
+  </div>
+
+  <!-- Modal: confirmar eliminación -->
+  <div class="modal" id="deleteModal" hidden>
+    <div class="modal-card modal-sm">
+      <div class="confirm-icon">🥀</div>
+      <h3 class="center">¿Eliminar <span id="deleteName"></span>?</h3>
+      <p class="muted center">La planta se quitará del catálogo y se enviará un evento DELETE al hub.</p>
+      <div class="modal-actions center">
+        <button class="btn btn-ghost" data-close>Cancelar</button>
+        <button class="btn btn-danger" id="deleteConfirm">Eliminar</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toasts" id="toasts"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
